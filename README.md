@@ -97,14 +97,14 @@ Ansible role для установки и настройки [LightHouse](https:
 Роль **самостоятельно устанавливает nginx** как зависимость (в `tasks/main.yml`). Отдельная роль nginx не требуется.
 
 ## Пример playbook
-
-```yaml
+```
+yaml
 - hosts: lighthouse
   become: true
   roles:
     - lighthouse-role
-```
-```
+
+
 #dz62_roles — Ansible playbook
 
 Playbook для развёртывания трёх сервисов на отдельных хостах:
