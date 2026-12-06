@@ -1,0 +1,21 @@
+api:
+  enabled: true
+  address: "127.0.0.1:8686"
+
+sources:
+  demo_logs:
+    type: demo_logs
+    format: json
+    interval: 1.0
+
+sinks:
+  clickhouse:
+    type: clickhouse
+    inputs:
+      - demo_logs
+    endpoint: "http://{{ vector_clickhouse_host }}:{{ vector_clickhouse_port }}"
+    table: demo_logs
+    database: default
+    skip_unknown_fields: true
+    healthcheck:
+      enabled: false

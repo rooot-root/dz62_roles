@@ -1,0 +1,16 @@
+---
+galaxy_info:
+  author: koshelevd
+  description: Install and configure LightHouse with nginx
+  company: personal
+  license: MIT
+  min_ansible_version: "2.1"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - jammy
+  galaxy_tags:
+    - lighthouse
+    - nginx
+
+dependencies: []

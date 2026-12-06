@@ -1,0 +1,66 @@
+---
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - gnupg
+      - ca-certificates
+      - apt-transport-https
+    state: present
+    update_cache: true
+
+- name: Download Datadog GPG keys
+  ansible.builtin.get_url:
+    url: "{{ item }}"
+    dest: "/tmp/{{ item | basename }}"
+    mode: '0644'
+  loop:
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_CURRENT.public
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_F14F620E.public
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_C0962C7D.public
+
+- name: Import Datadog GPG keys into keyring
+  ansible.builtin.command:
+    cmd: "gpg --no-default-keyring --keyring /usr/share/keyrings/datadog-archive-keyring.gpg --import --batch /tmp/{{ item | basename }}"
+  loop:
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_CURRENT.public
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_F14F620E.public
+    - https://keys.datadoghq.com/DATADOG_APT_KEY_C0962C7D.public
+  changed_when: false
+
+- name: Add Vector apt repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/datadog-archive-keyring.gpg] https://apt.vector.dev/ stable vector-0"
+    state: present
+    filename: vector
+
+- name: Install Vector
+  ansible.builtin.apt:
+    name: vector
+    state: present
+    update_cache: true
+
+- name: Create Vector config directory
+  ansible.builtin.file:
+    path: "{{ vector_config_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Create Vector data directory
+  ansible.builtin.file:
+    path: "{{ vector_data_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Deploy Vector config
+  ansible.builtin.template:
+    src: vector.yaml.j2
+    dest: "{{ vector_config_dir }}/vector.yaml"
+    mode: '0644'
+  notify: Restart vector
+
+- name: Ensure Vector is running and enabled
+  ansible.builtin.service:
+    name: vector
+    state: started
+    enabled: true
