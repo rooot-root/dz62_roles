@@ -103,7 +103,7 @@ Ansible role для установки и настройки [LightHouse](https:
   become: true
   roles:
     - lighthouse-role
-```
+
 
 # dz62_roles — Ansible playbook
 
@@ -111,9 +111,10 @@ Playbook для развёртывания трёх сервисов на отд
 - **ClickHouse** — аналитическая СУБД (роль `clickhouse` из Ansible Galaxy);
 - **Vector** — сборщик логов (роль `vector-role`);
 - **LightHouse** — веб-интерфейс для ClickHouse (роль `lighthouse-role`).
-```
 
+---
 
+#
 ![Задание 1](./img/1.png);
 ![Задание 1](./img/2.png);
 ![Задание 1](./img/3.png);
