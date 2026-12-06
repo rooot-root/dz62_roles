@@ -116,5 +116,5 @@ Playbook для развёртывания трёх сервисов на отд
 
 #
 ![Задание 1](https://raw.githubusercontent.com/rooot-root/dz62_roles/main/img/1.png)
-![Задание 2](https://raw.githubusercontent.com/rooot-root/dz62_roles/main/img/2.png)
-![Задание 3](https://raw.githubusercontent.com/rooot-root/dz62_roles/main/img/3.png)
+![Задание 2](./img/2.png);
+![Задание 3](./img/3.png);
